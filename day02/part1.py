@@ -3,26 +3,18 @@ from pathlib import Path
 
 
 WAYPOINTS = "roygbv"
-DISTANCE_ROWS = (
-    (6, 1, 2, 3, 4, 5),
-    (5, 6, 1, 2, 3, 4),
-    (4, 5, 6, 1, 2, 3),
-    (3, 4, 5, 6, 1, 2),
-    (2, 3, 4, 5, 6, 1),
-    (1, 2, 3, 4, 5, 6),
-)
-DISTANCES = {
-    (start, destination): distance
-    for start, row in zip(WAYPOINTS, DISTANCE_ROWS)
-    for destination, distance in zip(WAYPOINTS, row)
-}
+POSITIONS = {color: index for index, color in enumerate(WAYPOINTS)}
 
 
 def solve(text: str) -> int:
-    current = "r"
+    current = POSITIONS["r"]
     total = 0
-    for destination in text.strip():
-        total += DISTANCES[current, destination]
+    for color in text.strip():
+        destination = POSITIONS[color]
+        distance = (destination - current) % len(WAYPOINTS)
+        if distance == 0:
+            distance = len(WAYPOINTS)
+        total += distance
         current = destination
     return total
 
