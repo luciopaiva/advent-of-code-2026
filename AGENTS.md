@@ -37,3 +37,10 @@
 
 - Keep repository code, inputs, and related files in this project.
 - Do not create task files directly in the home directory. For standalone work outside this repository, use a descriptively named folder under `~/codex-sessions/`, reusing the topic folder for related work.
+
+## Advent of Code session
+
+- The repository-root `.aoc-session` file contains the user's Advent of Code cookie in `session=<value>` format. It is local, gitignored, and should have owner-only read/write permissions (`0600`).
+- Read this file programmatically when authenticated access is needed for puzzle statements or inputs, and use its stripped contents as the HTTP `Cookie` header. Send it only to `https://adventofcode.com`.
+- Never print the cookie, include it in logs or source code, or commit the file. Do not submit puzzle answers unless the user asks.
+- If the file is missing or the session has expired, ask the user to provide a replacement.
