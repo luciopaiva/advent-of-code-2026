@@ -8,34 +8,33 @@ def solve(text: str) -> int:
     width = len(trees[0])
     total = 0
 
+    def has_tree(x: int, y: int) -> bool:
+        return 0 <= x < width and 0 <= y < height and trees[y][x]
+
     for row in range(height):
         for column in range(width):
             top_left_x = column
             top_left_y = row
             if not trees[top_left_y][top_left_x]:
                 continue
-            for top_right_x in range(top_left_x + 1, width):
-                for top_right_y in range(top_left_y, height):
+            for top_right_y in range(top_left_y, height):
+                for top_right_x in range(top_left_x + 1, width):
                     if not trees[top_right_y][top_right_x]:
                         continue
-                    
+
                     dx = top_right_x - top_left_x
                     dy = top_right_y - top_left_y
 
                     bottom_right_x = top_right_x - dy
                     bottom_right_y = top_right_y + dx
 
-                    if bottom_right_x < 0 or bottom_right_x >= width or bottom_right_y < 0 or bottom_right_y >= height:
-                        continue
-                    if not trees[bottom_right_y][bottom_right_x]:
+                    if not has_tree(bottom_right_x, bottom_right_y):
                         continue
 
                     bottom_left_x = top_left_x - dy
                     bottom_left_y = top_left_y + dx
 
-                    if bottom_left_x < 0 or bottom_left_x >= width or bottom_left_y < 0 or bottom_left_y >= height:
-                        continue
-                    if not trees[bottom_left_y][bottom_left_x]:
+                    if not has_tree(bottom_left_x, bottom_left_y):
                         continue
 
                     total += 1
