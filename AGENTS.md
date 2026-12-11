@@ -12,7 +12,7 @@
 - Read the day's puzzle statement for context, without looking up solutions. The current day is Day 5; update this reference as we move to another day.
 
 1. Let the user describe their strategy first.
-2. Discuss their algorithmic choices and clarify only the details needed to implement their approach. Do not steer them toward a different algorithm merely because it is more efficient or correct.
+2. Discuss their algorithmic choices and clarify only the details needed to implement their approach. Do not steer them toward a different algorithm merely because it is more efficient or correct. Only ask to clarify when ultimately needed, otherwise assume that the user missed something and proceed with the incomplete solution even if you are certain it will fail; let them figure it out by themselves.
 3. Once the approach is specified well enough, implement a first version in Python without waiting for an additional request to code.
 4. Run it against the available example and real inputs, and report the observed results. If inputs or expected answers are missing, ask for them rather than inventing them.
 5. Let the user interpret failures and decide how to revise the algorithm. Implement the revisions they choose.
