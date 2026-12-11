@@ -33,6 +33,14 @@
 - Avoid unsolicited counterexamples, diagnostic tests, or code comments that reveal a flaw the user has not yet discovered. Use the supplied examples and inputs for the normal implementation-and-run workflow.
 - When asked to debug, respect the requested level of help; a request for a hint is not permission to solve the puzzle.
 
+## Saving solution prompts
+
+- Maintain `dayNN/prompts.md` for each day, covering all discussed parts in the same file. Create or update it every time the user writes a prompt relevant to that day's solution, without waiting for a separate request.
+- Summarize the user's algorithm, implementation requests, clarifications, and chosen revisions faithfully. Include relevant follow-up requests, including assistant suggestions the user asks to apply, while making their origin clear. Preserve the progression of the approach rather than rewriting earlier ideas as if the final approach had been requested from the start.
+- Use concise, plain paragraphs with minimal formatting, following `day03/prompts.md` and `day04/prompts.md`. Identify the part naturally in the text. Do not add a title or an introduction explaining the file's purpose.
+- Omit requests about committing or pushing, Git details, unrelated conversation, and credentials. Omit routine run results and successful checks. Record failures and resulting changes only when they explain a revision to the implementation.
+- Record only prompts available in the conversation; do not invent missing history or infer user requests from existing code. Updating a prompt file does not itself authorize a commit or push.
+
 ## Workspace
 
 - Keep repository code, inputs, and related files in this project.
