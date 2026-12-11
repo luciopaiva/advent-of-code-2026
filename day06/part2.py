@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import sys
 from collections import deque
 from math import isqrt
@@ -43,20 +45,24 @@ def coordinate_of(matrix: list[list[int]], query_id: int) -> tuple[int, int]:
     raise ValueError(f"Query ID {query_id} not found in matrix")
 
 
-def check_matrix(matrix: list[list[int]], neighbors: dict[int, set[int]], side_length: int) -> bool:
+def check_matrix(matrix: list[list[int]], neighbors: dict[int, set[int]], side_length: int) -> list[int] | None:
     id_1_coordinates = coordinate_of(matrix, 1)
     dx = id_1_coordinates[0] - ID_1_COORDINATES[0]
     dy = id_1_coordinates[1] - ID_1_COORDINATES[1]
 
     id_2_coordinates = coordinate_of(matrix, 2)
     if (id_2_coordinates[0] - ID_2_COORDINATES[0], id_2_coordinates[1] - ID_2_COORDINATES[1]) != (dx, dy):
-        return False
+        return None
 
     id_3_coordinates = coordinate_of(matrix, 3)
     if (id_3_coordinates[0] - ID_3_COORDINATES[0], id_3_coordinates[1] - ID_3_COORDINATES[1]) != (dx, dy):
-        return False
+        return None
 
-    return True
+    result = list(coordinate_of(matrix, QUERY_ID))
+    result[0] -= dx
+    result[1] -= dy
+
+    return result
 
 
 def get_node_degree(node_id: int, neighbors: dict[int, set[int]]) -> int:
@@ -185,13 +191,15 @@ def solve(text: str) -> int:
 
         print(f"Trying corner_id {corner_id} with neighbor {n1}")
         candidate = populate_matrix(corner_id, n1, neighbors, side_length)
-        if check_matrix(candidate, neighbors, side_length):
-            return coordinate_of(candidate, QUERY_ID)
+        result = check_matrix(candidate, neighbors, side_length)
+        if result:
+            return result
 
         print(f"Trying corner_id {corner_id} with neighbor {n2}")
         candidate = populate_matrix(corner_id, n2, neighbors, side_length)
-        if check_matrix(candidate, neighbors, side_length):
-            return coordinate_of(candidate, QUERY_ID)
+        result = check_matrix(candidate, neighbors, side_length)
+        if result:
+            return result
 
     # if we got here, it means we couldn't find a valid matrix configuration with any corner and its neighbors
     raise ValueError("No valid matrix configuration found")
