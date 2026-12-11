@@ -10,4 +10,6 @@ Try the straight squares on the pivot's row first, then move down one row at a t
 
 Review the approach and suggest possible changes. Apply the suggested row-first loop order, with `top_right_y` outside `top_right_x`, and extract the repeated bounds-and-tree checks into a `has_tree()` helper.
 
+Final runs: PASS for both parts, as subsequently confirmed by the user.
+
 Note: used https://virtual-graph-paper.com/ to help me visualize the rotations.

@@ -4,6 +4,10 @@ Initially consider walking from a corner along nodes with three connections to t
 
 Use a distances map and an open FIFO, initialized with the four corners at distance zero. Remove the next ID from the FIFO and examine its neighbors. For each neighbor absent from the distances map, record its parent's distance plus one and append it to the FIFO. Describe visiting nodes within L-1 steps of the corners, then specify stopping and returning the latest expanded ID when its distance is L.
 
-After both runs exhaust the FIFO without finding a node at distance L, revise the stopping condition to return the first node at distance L-1.
+Tests after the initial implementation: FAIL on both the example and real input. Both exhaust the FIFO without finding a node at distance L (3 for the example and 41 for the real input).
+
+After these failures, revise the stopping condition to return the first node at distance L-1.
+
+Tests after the stopping-condition revision: PASS on the example, returning the expected ID 6. The real-input run also completes successfully, returning ID 1360; correctness is unverified because no expected answer was supplied.
 
 This approach is O(n) in time, where n is the number of lights.

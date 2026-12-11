@@ -17,3 +17,5 @@ Discuss how the two Part 1 algorithms relate to P, NP, and EXPTIME, including wh
 For Part 2, reuse Part 1's v2 algorithm unchanged and see how it works. Join the input lines into one barcode before calling the existing minimum-instructions function.
 
 Try Part 1's v1 algorithm on the combined Part 2 input as well, allowing up to 30 seconds before stopping it if it has not finished. Add a comment to Part 2 recording the time each version took.
+
+Final runs: PASS for both parts, as subsequently confirmed by the user. The outcome of the separate Part 2 v1 timing experiment is not specified; the 30-second limit above is a requested cutoff.
