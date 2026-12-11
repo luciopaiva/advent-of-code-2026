@@ -9,3 +9,5 @@ For Part 2, expand the Part 1 approach to include rotated squares. Treat each tr
 Try the straight squares on the pivot's row first, then move down one row at a time to try angled squares. This was already implemented in `part2.py`; check its syntax and run it.
 
 Review the approach and suggest possible changes. Apply the suggested row-first loop order, with `top_right_y` outside `top_right_x`, and extract the repeated bounds-and-tree checks into a `has_tree()` helper.
+
+Note: used https://virtual-graph-paper.com/ to help me visualize the rotations.
