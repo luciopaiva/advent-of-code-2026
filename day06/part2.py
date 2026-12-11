@@ -14,10 +14,10 @@ ACTUAL_ID_1_COORDINATES = [47,30]
 ACTUAL_ID_2_COORDINATES = [29,59]
 ACTUAL_ID_3_COORDINATES = [56,35]
 
-QUERY_ID = EXAMPLE_QUERY_ID
-ID_1_COORDINATES = EXAMPLE_ID_1_COORDINATES
-ID_2_COORDINATES = EXAMPLE_ID_2_COORDINATES
-ID_3_COORDINATES = EXAMPLE_ID_3_COORDINATES
+QUERY_ID = ACTUAL_QUERY_ID
+ID_1_COORDINATES = ACTUAL_ID_1_COORDINATES
+ID_2_COORDINATES = ACTUAL_ID_2_COORDINATES
+ID_3_COORDINATES = ACTUAL_ID_3_COORDINATES
 
 
 def parse_neighbors(text: str) -> dict[int, set[int]]:
@@ -80,53 +80,91 @@ def fill_in_matrix_row(matrix: list[list[int]], row: int, initial_column: int, s
         top_id = matrix[col][row - 1] if row > 0 else None
 
 
+def set_matrix_position(matrix: list[list[int]], row: int, col: int, neighbors: dict[int, set[int]], visited: set[int]) -> None:
+    left_id = matrix[row][col - 1] if col > 0 else None
+    top_id = matrix[row - 1][col] if row > 0 else None
+
+    print(f"Setting matrix position at ({row}, {col}) with left_id {left_id} and top_id {top_id}")
+
+    if top_id is None:
+        # this is an edge position, we take only the neighbors of the left_id that have degree 2 and were not visited yet
+        for neighbor in neighbors[left_id]:
+            if neighbor not in visited and get_node_degree(neighbor, neighbors) <= 3:
+                matrix[row][col] = neighbor
+                visited.add(neighbor)
+                return
+        raise ValueError(f"No suitable neighbor found for edge position at ({row}, {col})")
+
+    if left_id is None:
+        # this is an edge position, we take only the neighbors of the top_id that have degree 2 and were not visited yet
+        for neighbor in neighbors[top_id]:
+            if neighbor not in visited and get_node_degree(neighbor, neighbors) <= 3:
+                matrix[row][col] = neighbor
+                visited.add(neighbor)
+                return
+        raise ValueError(f"No suitable neighbor found for edge position at ({row}, {col})")
+
+    # if both left and top exist, we take the intersection of their neighbors that were not visited yet, which should be just one
+    possible_ids = neighbors[left_id] & neighbors[top_id]
+    possible_ids = [pid for pid in possible_ids if pid not in visited]
+    if len(possible_ids) != 1:
+        raise ValueError(f"No suitable neighbor found for position at ({row}, {col})")
+    id = possible_ids[0]
+    matrix[row][col] = id
+    visited.add(id)
+
+
+
 def populate_matrix(corner_id: int, neighbor_right: int, neighbors: dict[int, set[int]], side_length: int) -> list[list[int]]:
     matrix = [[None for _ in range(side_length)] for _ in range(side_length)]
+    visited = set()
     matrix[0][0] = corner_id
+    visited.add(corner_id)
     matrix[0][1] = neighbor_right
+    visited.add(neighbor_right)
     column_index = 2
 
-    for row_index in range(side_length):
-        fill_in_matrix_row(matrix, row_index, column_index, side_length)
+    for row in range(side_length):
+        for col in range(column_index, side_length):
+            set_matrix_position(matrix, row, col, neighbors, visited)
         column_index = 0
 
+    print("Matrix done")
 
-    px = 0
-    py = 1
-    dx = 0
-    dy = 1
+    # px = 0
+    # py = 1
+    # dx = 0
+    # dy = 1
 
-    cur_id = neighbor_right
-    prev_id = corner_id
+    # cur_id = neighbor_right
+    # prev_id = corner_id
 
-    while True:
-        next_id, is_it_corner = get_next_edge_neighbor(cur_id, prev_id, neighbors)
-        matrix[px + dx][py + dy] = next_id
-        px += dx
-        py += dy
-        if is_it_corner:
-            if dx == 0 and dy == 1:
-                dx = 1
-                dy = 0
-            elif dx == 1 and dy == 0:
-                dx = 0
-                dy = -1
-            elif dx == 0 and dy == -1:
-                dx = -1
-                dy = 0
-            elif dx == -1 and dy == 0:
-                # is this the center of the matrix? if so, we are done
-                if px == side_length // 2 and py == side_length // 2:
-                    break
-                # otherwise, continue to the next inner layer
-                dx = 0
-                dy = 1
-                px += 1
-                py += 1
-                
-
-        prev_id = cur_id
-        cur_id = next_id
+    # while True:
+    #     next_id, is_it_corner = get_next_edge_neighbor(cur_id, prev_id, neighbors)
+    #     matrix[px + dx][py + dy] = next_id
+    #     px += dx
+    #     py += dy
+    #     if is_it_corner:
+    #         if dx == 0 and dy == 1:
+    #             dx = 1
+    #             dy = 0
+    #         elif dx == 1 and dy == 0:
+    #             dx = 0
+    #             dy = -1
+    #         elif dx == 0 and dy == -1:
+    #             dx = -1
+    #             dy = 0
+    #         elif dx == -1 and dy == 0:
+    #             # is this the center of the matrix? if so, we are done
+    #             if px == side_length // 2 and py == side_length // 2:
+    #                 break
+    #             # otherwise, continue to the next inner layer
+    #             dx = 0
+    #             dy = 1
+    #             px += 1
+    #             py += 1
+    #     prev_id = cur_id
+    #     cur_id = next_id
 
     # look for holes, fail if found
     for i in range(side_length):
@@ -155,22 +193,8 @@ def solve(text: str) -> int:
         if check_matrix(candidate, neighbors, side_length):
             return coordinate_of(candidate, QUERY_ID)
 
-
-
-    distances = dict.fromkeys(corner_ids, 0)
-    open_nodes = deque(corner_ids)
-
-    while open_nodes:
-        node = open_nodes.popleft()
-        distance = distances[node]
-        for neighbor in neighbors[node]:
-            if neighbor not in distances:
-                distances[neighbor] = distance + 1
-                open_nodes.append(neighbor)
-        if distance == side_length - 1:
-            return node
-
-    raise ValueError(f"Traversal exhausted without finding a node at distance {side_length - 1}")
+    # if we got here, it means we couldn't find a valid matrix configuration with any corner and its neighbors
+    raise ValueError("No valid matrix configuration found")
 
 
 if __name__ == "__main__":
