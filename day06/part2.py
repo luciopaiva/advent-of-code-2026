@@ -135,43 +135,6 @@ def populate_matrix(corner_id: int, neighbor_right: int, neighbors: dict[int, se
             set_matrix_position(matrix, row, col, neighbors, visited)
         column_index = 0
 
-    print("Matrix done")
-
-    # px = 0
-    # py = 1
-    # dx = 0
-    # dy = 1
-
-    # cur_id = neighbor_right
-    # prev_id = corner_id
-
-    # while True:
-    #     next_id, is_it_corner = get_next_edge_neighbor(cur_id, prev_id, neighbors)
-    #     matrix[px + dx][py + dy] = next_id
-    #     px += dx
-    #     py += dy
-    #     if is_it_corner:
-    #         if dx == 0 and dy == 1:
-    #             dx = 1
-    #             dy = 0
-    #         elif dx == 1 and dy == 0:
-    #             dx = 0
-    #             dy = -1
-    #         elif dx == 0 and dy == -1:
-    #             dx = -1
-    #             dy = 0
-    #         elif dx == -1 and dy == 0:
-    #             # is this the center of the matrix? if so, we are done
-    #             if px == side_length // 2 and py == side_length // 2:
-    #                 break
-    #             # otherwise, continue to the next inner layer
-    #             dx = 0
-    #             dy = 1
-    #             px += 1
-    #             py += 1
-    #     prev_id = cur_id
-    #     cur_id = next_id
-
     # look for holes, fail if found
     for i in range(side_length):
         for j in range(side_length):
