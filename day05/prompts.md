@@ -7,3 +7,9 @@ Initially add every sequence's result to the accumulator: two sequences producin
 Spend some time puzzling over the mismatch without seeing what is wrong, then ask the assistant for help understanding what was missed in the problem description.
 
 The assistant points out the statement's requirement to count each distinct number only once: different button sequences reaching the same number contribute that number only once to the sum. Recognize the missed requirement and add a set of previously counted values alongside the accumulator, keeping the recursive enumeration unchanged. Confirm that the example returns the expected 4268 and the real input returns 26341.
+
+Ask for confirmation that the implemented Part 1 solution has O(n³) time complexity, taking n to be the number of available buttons.
+
+For Part 2, keep an open set initially containing 0 and an empty visited set. For each open number, apply every available button and add each result to the open set if it has at most four digits and has not been visited. Then move the processed number from the open set to the visited set. Continue until the open set is empty, then sum all values in the visited set so that repeated values contribute only once.
+
+Discuss Part 2's complexity: each reachable value is processed once, trying all n buttons, giving O(nV) time and O(V) space for V reachable values, assuming constant-time button and set operations. With a fixed four-digit limit, V ≤ 10,000, so time is O(n). With an input digit limit d, V ≤ 10^d, giving O(n · 10^d) time and O(10^d) space under the same assumptions, with additional cost for operations on growing numbers.
