@@ -43,3 +43,14 @@ Change the code's defaults to the actual input, query ID, and coordinate constan
 Running the script with the actual defaults returns `[46, 37]` again; correctness remains unverified.
 
 Confirm that both the example and actual puzzle pass, with results `[12, 22]` and `[46, 37]`. State that the solution remains O(n). The assistant confirms O(n) time and space for n lights: at most eight grid configurations are checked, each requiring linear work.
+
+
+For Part 2, the user asked the assistant to independently implement the puzzle from scratch without reading their solution, so they could compare implementations. The assistant read the puzzle statement and inputs without opening the existing solution or prompt history, and added part2_independent.py. This implementation uses distances from two adjacent grid corners to assign coordinates, then checks rotations and reflections against the three supplied anchor positions.
+
+The independent implementation passed the supplied example, returning 12,22 for light 7. It also completed on the real input, returning 46,37 for light 2026; no expected real-input result was supplied for comparison.
+
+The user asked how the assistant arrived at the independent Part 2 solution. The assistant explained the mathematical rationale: identify corners by their two neighbors, use shortest-path distances from adjacent corners to recover grid coordinates, and match the supplied anchors by checking rotations, reflections, and translation.
+
+The user asked to compare the efficiency of their Part 2 implementation with the independent implementation, authorizing reading their solution for this comparison. Both implementations take O(N) time and O(N) space for an N-light grid. The user reconstructs a matrix for each attempted orientation and scans it for anchor positions; the independent version reconstructs coordinates once with two breadth-first searches and checks each orientation using only the anchors.
+
+Both returned 46,37 on the real input of 1,681 lights. A local benchmark used seven batches of twenty calls per implementation, including parsing and redirecting diagnostic output to /dev/null. Median times per call were 2.183 ms for the user implementation and 1.834 ms for the independent implementation. Separate tracemalloc runs measured peak Python allocations of 727.1 KiB and 791.3 KiB, respectively. The user implementation found the matching orientation on its first matrix, so this input did not exercise repeated reconstruction. These measurements describe this local run, not general performance guarantees.
