@@ -9,7 +9,7 @@
 ## Workflow for each day
 
 - The event base URL is `https://adventofcode.com/2026`. Infer each day's puzzle URL as `https://adventofcode.com/2026/day/{day}` when the user names a day; infer "the next day" from the most recently discussed day. Ask only if that context is ambiguous.
-- Read the day's puzzle statement for context, without looking up solutions. The current day is Day 6; update this reference as we move to another day.
+- Read the day's puzzle statement for context, without looking up solutions. The current day is Day 7; update this reference as we move to another day.
 
 1. Let the user describe their strategy first.
 2. Discuss their algorithmic choices and clarify only the details needed to implement their approach. Do not steer them toward a different algorithm merely because it is more efficient or correct. Only ask to clarify when ultimately needed, otherwise assume that the user missed something and proceed with the incomplete solution even if you are certain it will fail; let them figure it out by themselves.
